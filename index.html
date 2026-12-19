@@ -23,7 +23,7 @@ h1 .red{color:#fb2c4d}
 .price{display:inline-block;border:1px solid #3f3f46;border-radius:999px;padding:8px 28px;font-size:20px;font-weight:700;background:#18181b}
 .price b{color:#facc15;font-size:26px}
 .price s{color:#a1a1aa}
-.wa{display:inline-flex;align-items:center;gap:8px;background:#22c55e;color:#06280f;font-weight:800;font-size:17px;text-decoration:none;border-radius:999px;padding:10px 28px;margin-top:18px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#22c55e;color:#06280f;font-weight:800;font-size:15px;line-height:1.2;text-decoration:none;border-radius:999px;padding:8px 20px;margin-top:16px;white-space:nowrap}
 .wa svg{width:20px;height:20px;fill:#06280f}
 .free{color:#d4d4d8;font-size:17px;margin-top:14px}
 .poster{width:100%;border-radius:22px;margin-top:30px;display:block}
@@ -43,10 +43,9 @@ h3{font-size:28px;font-weight:900;margin:40px 0 16px}
 .feat{background:#141416;border:1px solid #27272a;border-radius:18px;padding:18px 10px;font-size:17px;font-weight:700}
 .feat .ic{display:block;font-size:26px;margin-bottom:6px}
 .grades{display:flex;gap:10px;justify-content:center;margin-top:8px}
-.grades button{font-family:inherit;font-size:17px;font-weight:800;border-radius:999px;padding:8px 22px;border:2px solid #3f3f46;background:#141416;color:#fff;cursor:pointer}
-.grades button.on[data-g="4"]{background:#0ea5e9;border-color:#0ea5e9}
-.grades button.on[data-g="5"]{background:#0d9488;border-color:#0d9488}
-.grades button.on[data-g="6"]{background:#eab308;border-color:#eab308;color:#111}
+.grades button{font-family:inherit;font-size:17px;font-weight:800;border-radius:999px;padding:8px 22px;border:2px solid #7c3aed;background:#1e1033;color:#fff;cursor:pointer}
+.grades button.on{background:#1e1033;border-color:#fff;box-shadow:0 0 0 2px #7c3aed inset}
+.grades button.on::before{content:"✓ "}
 .soon{font-size:24px;font-weight:900;color:#facc15;margin-top:38px}
 footer{color:#71717a;font-size:15px;margin-top:34px}
 </style>
