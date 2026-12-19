@@ -400,6 +400,15 @@
       }
       .toast.show { opacity: 1; transform: translateX(50%) translateY(0); }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+      /* Latest teacher edits */
+      .video-sound{background:var(--canary);color:#1a1400;border:2px solid #fff;font-size:1rem;padding:10px 20px;min-height:48px;animation:soundPulse 1.6s ease-in-out infinite}
+      @keyframes soundPulse{0%,100%{transform:translateX(50%) scale(1)}50%{transform:translateX(50%) scale(1.05)}}
+      .pick-option span{position:relative}
+      .pick-option:has(input:checked) span{background:#1e1533;border-color:#fff;color:#e9e2fb;box-shadow:inset 0 0 0 2px #fff}
+      .pick-option:has(input:checked) span::after{content:" ✓";font-weight:900}
+      .offer .btn-wa{font-size:1rem;min-height:48px;padding:10px 24px;white-space:nowrap}
+      .offer .btn-wa svg{width:20px;height:20px}
     </style>
   </head>
   <body>
@@ -460,10 +469,7 @@
               <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
             </span>
           </button>
-          <button class="video-sound" id="videoSound" type="button" aria-label="تشغيل صوت الفيديو من البداية">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.4 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            شغّل الصوت من الأول
-          </button>
+          <button class="video-sound" id="videoSound" type="button" aria-label="تشغيل صوت الفيديو من البداية">🔊 اضغط هنا لتشغيل الصوت</button>
         </div>
       </section>
 
@@ -519,7 +525,7 @@
           <div class="feat">
             <div class="fic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.2 9a2.9 2.9 0 1 1 4.4 2.44c-.8.42-1.1.8-1.1 1.76" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12.5" cy="17.6" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg></div>
             <h3>بنك أسئلة ضخم</h3>
-            <p>مئات الأسئلة المصحّحة بإجاباتها، تقدر تختار نطاق التدريب بنفسك: <b>درس واحد، أو وحدة كاملة، أو الترم كله</b>.</p>
+            <p>900+ سؤال مصحّح بإجاباته، تقدر تختار نطاق التدريب بنفسك: <b>درس واحد، أو وحدة كاملة، أو الترم كله</b>.</p>
           </div>
           <div class="feat">
             <div class="fic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 13.8 8l4.7.4-3.6 3.1 1.1 4.6L12 13.6l-4 2.5 1.1-4.6L5.5 8.4 10.2 8 12 3.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
@@ -635,7 +641,7 @@
         };
 
         function waLink(gradeKey) {
-          var msg = "أنا طالب في " + GRADES[gradeKey] + "، عايز أطلب برنامج مستر تكنولوجيا (75 جنيهًا بدل 100). اسمي: ";
+          var msg = "أنا طالب في " + GRADES[gradeKey] + "، عايز أحجز نسختي من برنامج مستر تكنولوجيا. اسمي: ";
           return "https://wa.me/" + phoneIntl + "?text=" + encodeURIComponent(msg);
         }
 
@@ -666,7 +672,7 @@
           function updateSoundButton() {
             videoShell.classList.toggle(
               "is-muted-playing",
-              !teaserVideo.paused && teaserVideo.muted && autoplayMuted
+              !teaserVideo.paused
             );
           }
 
@@ -709,19 +715,36 @@
             startVideo(true);
           });
 
-          videoSound.addEventListener("click", function () {
+          function enableSoundFromStart() {
             userPausedVideo = false;
             soundEnabledByUser = true;
             teaserVideo.currentTime = 0;
             videoSound.textContent = "🔇 كتم الصوت";
             startVideo(true);
+          }
+          videoSound.addEventListener("click", function (event) {
+            event.stopPropagation();
+            if (!teaserVideo.muted && !teaserVideo.paused) {
+              teaserVideo.muted = true;
+              autoplayMuted = true;
+              soundEnabledByUser = false;
+              videoSound.textContent = "🔊 اضغط هنا لتشغيل الصوت";
+              videoShell.classList.add("is-muted-playing");
+            } else {
+              enableSoundFromStart();
+            }
           });
+          document.addEventListener("pointerdown", function () {
+            if (videoInView && !teaserVideo.paused && teaserVideo.muted) enableSoundFromStart();
+          }, { passive: true });
 
           teaserVideo.addEventListener("play", function () {
             userPausedVideo = false;
             videoShell.classList.remove("is-starting");
             videoShell.classList.add("is-playing");
+            videoSound.textContent = teaserVideo.muted ? "🔊 اضغط هنا لتشغيل الصوت" : "🔇 كتم الصوت";
             updateSoundButton();
+            videoShell.classList.add("is-muted-playing");
           });
           teaserVideo.addEventListener("pause", function () {
             videoShell.classList.remove("is-starting", "is-playing");
